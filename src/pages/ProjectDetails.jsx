@@ -255,11 +255,14 @@ function ProjectDetails() {
         </div>
       </div>
 
-      <TasksSection key={projectId} projectId={projectId} members={members} />
+      <TasksSection
+        key={`tasks-${projectId}`}
+        projectId={projectId}
+        members={members}
+      />
 
       {editing && (
         <ProjectModal
-          key={project.id}
           project={project}
           submitting={saving}
           onClose={() => setEditing(false)}
@@ -267,7 +270,7 @@ function ProjectDetails() {
         />
       )}
 
-      <ActivityFeed key={projectId} projectId={projectId} />
+      <ActivityFeed key={`activity-${projectId}`} projectId={projectId} />
     </section>
   );
 }
