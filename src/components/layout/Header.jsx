@@ -1,4 +1,5 @@
 import { Menu, Bell, Search } from "lucide-react";
+import NotificationBell from "../notifications/NotificationBell";
 
 function Header({ onMenuClick }) {
   return (
@@ -25,12 +26,7 @@ function Header({ onMenuClick }) {
           <span>Search</span>
         </div>
 
-        <div
-          className="notification-icon"
-          aria-label="Notifications coming soon"
-        >
-          <Bell size={20} />
-        </div>
+        <NotificationBell />
 
         <div className="header-avatar">DU</div>
       </div>

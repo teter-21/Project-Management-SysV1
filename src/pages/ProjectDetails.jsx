@@ -24,8 +24,8 @@ import { getProjectMembers } from "../features/members/memberService";
 
 import ProjectModal from "../components/projects/ProjectModal";
 import MembersPanel from "../components/projects/MembersPanel";
-
 import TasksSection from "../components/tasks/TasksSection";
+import ActivityFeed from "../components/projects/ActivityFeed";
 
 function ProjectDetails() {
   const { projectId } = useParams();
@@ -266,6 +266,8 @@ function ProjectDetails() {
           onSubmit={handleEdit}
         />
       )}
+
+      <ActivityFeed key={projectId} projectId={projectId} />
     </section>
   );
 }
