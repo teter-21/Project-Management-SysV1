@@ -1,8 +1,6 @@
-import { createContext, useEffect, useMemo, useState } from "react";
-
+import { useEffect, useMemo, useState } from "react";
+import { AuthContext } from "./authContextInstance";
 import { supabase } from "../lib/supabaseClient";
-
-export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
