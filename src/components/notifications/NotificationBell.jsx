@@ -30,10 +30,41 @@ function NotificationBell() {
     setUnread(count);
   }, []);
 
+  // Load the current user's notifications.
   useEffect(() => {
     if (!user?.id) return;
 
-    refresh().catch((err) => setError(err.message));
+    let active = true;
+
+    async function initialize() {
+      try {
+        const [rows, count] = await Promise.all([
+          getNotifications(),
+          getUnreadCount(),
+        ]);
+
+        if (!active) return;
+
+        setNotifications(rows);
+        setUnread(count);
+        setError("");
+      } catch (err) {
+        if (active) {
+          setError(err.message);
+        }
+      }
+    }
+
+    void initialize();
+
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
+
+  // Listen for new notifications.
+  useEffect(() => {
+    if (!user?.id) return;
 
     const channel = supabase
       .channel(`notifications:${user.id}`)
@@ -45,12 +76,16 @@ function NotificationBell() {
           table: "notifications",
           filter: `user_id=eq.${user.id}`,
         },
-        () => refresh().catch(console.error),
+        () => {
+          refresh().catch((err) => {
+            console.error("Notification refresh failed:", err);
+          });
+        },
       )
       .subscribe();
 
     return () => {
-      supabase.removeChannel(channel);
+      void supabase.removeChannel(channel);
     };
   }, [user?.id, refresh]);
 

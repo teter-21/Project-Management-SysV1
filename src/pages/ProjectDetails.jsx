@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Link, useNavigate, useParams } from "react-router";
 
@@ -39,35 +39,59 @@ function ProjectDetails() {
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState("");
 
+  const [reloadKey, setReloadKey] = useState(0);
+  const [loadedProjectId, setLoadedProjectId] = useState(null);
+
   const isOwner = project?.owner_id === user?.id;
 
-  const loadProject = useCallback(async () => {
-    setLoading(true);
-    setError("");
+  useEffect(() => {
+    let cancelled = false;
 
-    try {
-      const projectData = await getProjectById(projectId);
+    getProjectById(projectId)
+      .then(async (projectData) => {
+        if (!projectData) {
+          return {
+            projectData: null,
+            memberData: [],
+          };
+        }
 
-      if (!projectData) {
+        const memberData = await getProjectMembers(projectId);
+
+        return {
+          projectData,
+          memberData,
+        };
+      })
+      .then(({ projectData, memberData }) => {
+        if (cancelled) return;
+
+        setProject(projectData);
+        setMembers(memberData);
+        setError("");
+      })
+      .catch((err) => {
+        if (cancelled) return;
+
         setProject(null);
         setMembers([]);
-        return;
-      }
+        setError(err.message || "Failed to load project.");
+      })
+      .finally(() => {
+        if (cancelled) return;
 
-      const memberData = await getProjectMembers(projectId);
+        setLoadedProjectId(projectId);
+        setLoading(false);
+      });
 
-      setProject(projectData);
-      setMembers(memberData);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [projectId]);
+    return () => {
+      cancelled = true;
+    };
+  }, [projectId, reloadKey]);
 
-  useEffect(() => {
-    loadProject();
-  }, [loadProject]);
+  function refreshProject() {
+    setReloadKey((previous) => previous + 1);
+  }
 
   async function handleEdit(values) {
     setSaving(true);
@@ -122,7 +146,7 @@ function ProjectDetails() {
     }
   }
 
-  if (loading) {
+  if (loading || loadedProjectId !== projectId) {
     return (
       <section className="page" role="status">
         Loading project details...
@@ -250,7 +274,7 @@ function ProjectDetails() {
             projectId={projectId}
             members={members}
             isOwner={isOwner}
-            onChanged={loadProject}
+            onChanged={refreshProject}
           />
         </div>
       </div>

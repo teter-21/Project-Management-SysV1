@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet } from "react-router";
 
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 
 function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [location.pathname]);
-
+ 
   useEffect(() => {
     function handleEscape(event) {
       if (event.key === "Escape") {

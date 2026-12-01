@@ -19,27 +19,60 @@ function ActivityFeed({ projectId }) {
     setEntries(data);
   }, [projectId]);
 
-  useEffect(() => {
-    refresh().catch((err) => setError(err.message));
+ // Initial activity loading
+useEffect(() => {
+  if (!projectId) return;
 
-    const channel = supabase
-      .channel(`activity:${projectId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "activity_logs",
-          filter: `project_id=eq.${projectId}`,
-        },
-        () => refresh().catch(console.error),
-      )
-      .subscribe();
+  let active = true;
 
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [projectId, refresh]);
+  async function initialize() {
+    try {
+      const rows = await getProjectActivity(projectId);
+
+      if (active) {
+        setEntries(rows);
+        setError("");
+      }
+    } catch (err) {
+      if (active) {
+        setError(err.message);
+      }
+    }
+  }
+
+  void initialize();
+
+  return () => {
+    active = false;
+  };
+}, [projectId]);
+
+// Realtime activity updates
+useEffect(() => {
+  if (!projectId) return;
+
+  const channel = supabase
+    .channel(`activity:${projectId}`)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "activity_logs",
+        filter: `project_id=eq.${projectId}`,
+      },
+      () => {
+        refresh().catch((err) => {
+          console.error("Activity refresh failed:", err);
+        });
+      },
+    )
+    .subscribe();
+
+  return () => {
+    void supabase.removeChannel(channel);
+  };
+}, [projectId, refresh]);
 
   return (
     <section className="section-card activity-feed">

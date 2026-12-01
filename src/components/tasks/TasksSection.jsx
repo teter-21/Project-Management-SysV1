@@ -11,7 +11,6 @@ import {
   getProjectTasks,
   createTask,
   updateTask,
-  updateTaskStatus,
   deleteTask,
   moveTask,
   TASK_STATUSES,
@@ -78,14 +77,6 @@ function TasksSection({ projectId, members = [] }) {
   useEffect(() => {
     mountedRef.current = true;
 
-    setLoading(true);
-    setError("");
-    setMessage("");
-    setTasks([]);
-    setShowCreate(false);
-    setEditingTask(null);
-    setCommentsTaskId(null);
-
     async function initialize() {
       try {
         await loadTasks();
@@ -98,7 +89,7 @@ function TasksSection({ projectId, members = [] }) {
       }
     }
 
-    initialize();
+    void initialize();
 
     return () => {
       mountedRef.current = false;
