@@ -50,11 +50,6 @@ function Login() {
   return (
     <main className="auth-page">
       <div className="auth-card">
-        <div className="auth-brand">
-          <div className="brand-logo">T</div>
-          <h1>TaskFlow</h1>
-        </div>
-
         <div className="auth-heading">
           <h2>Welcome back</h2>
           <p>Sign in to manage your projects.</p>

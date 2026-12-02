@@ -56,13 +56,19 @@
   border: 1px solid #334155;
   border-radius: 10px;
   background: #151f30;
-  transition: border-color 0.2s;
+  transition: border-color 0.25s ease, box-shadow 0.2s ease;
   min-width: 0;
 }
 
 .kanban-card.dragging {
-  border-color: #818cf8;
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, .30);
 }
+
+/* Status-based borders; these follow the current persisted/optimistic status. */
+.kanban-card--todo, .kanban-card--pending { border-color: #64748b; }
+.kanban-card--in_progress { border-color: #38bdf8; }
+.kanban-card--in_review { border-color: #fbbf24; } /* Future status, not in current schema. */
+.kanban-card--done, .kanban-card--completed { border-color: #34d399; }
 
 .kanban-card-heading {
   display: flex;

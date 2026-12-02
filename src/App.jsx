@@ -22,6 +22,7 @@ import "./styles/projects.css";
 import "./styles/tasks.css";
 import "./styles/kanban.css";
 import "./styles/collaboration.css";
+import "./styles/profile.css";
 
 function App() {
   return (

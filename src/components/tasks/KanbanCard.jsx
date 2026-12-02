@@ -24,7 +24,10 @@ function KanbanCard({ task, members, disabled = false }) {
 
   const style = {
     transform: CSS.Transform.toString(transform),
-    transition,
+    // Preserve dnd-kit transform animation while animating border changes.
+    transition: [transition, "border-color 250ms ease", "box-shadow 200ms ease"]
+      .filter(Boolean)
+      .join(", "),
     opacity: isDragging ? 0.45 : 1,
   };
 
@@ -48,7 +51,7 @@ function KanbanCard({ task, members, disabled = false }) {
     <article
       ref={setNodeRef}
       style={style}
-      className={`kanban-card ${isDragging ? "dragging" : ""}`}
+      className={`kanban-card kanban-card--${task.status} ${isDragging ? "dragging" : ""}`}
     >
       <div className="kanban-card-heading">
         <h3>{task.title}</h3>

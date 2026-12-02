@@ -7,7 +7,10 @@ export async function getMyTeamMembers() {
       role,
       profile:profiles!project_members_user_id_fkey (
         full_name,
-        avatar_url
+        avatar_url,
+        display_role,
+        bio_quote,
+        contact_email
       )
     `);
 

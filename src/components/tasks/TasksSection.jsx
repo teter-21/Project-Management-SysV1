@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Plus, Pencil, Trash2, ListTodo, MessageCircle } from "lucide-react";
 
 import TaskForm from "./TaskForm";
 import KanbanBoard from "./KanbanBoard";
 import TaskComments from "./TaskComments";
+import { applyOptimisticMove } from "../../features/tasks/optimisticMove";
 
 import { useProjectRealtime } from "../../hooks/useProjectRealtime";
 
@@ -27,6 +28,10 @@ function TasksSection({ projectId, members = [] }) {
   const [commentsTaskId, setCommentsTaskId] = useState(null);
 
   const [view, setView] = useState("board");
+  const [optimisticMove, setOptimisticMove] = useState(null);
+  const visibleTasks = useMemo(() => optimisticMove
+    ? applyOptimisticMove(tasks, optimisticMove.taskId, optimisticMove.status, optimisticMove.index)
+    : tasks, [tasks, optimisticMove]);
 
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -215,10 +220,15 @@ function TasksSection({ projectId, members = [] }) {
   // =========================================
 
   async function handleTaskMove(taskId, status, index) {
-    await runAction(
+    if (busy) return;
+    // UI updates in the same render after drop; RPC remains authoritative.
+    setOptimisticMove({ taskId, status, index });
+    const success = await runAction(
       () => moveTask(projectId, taskId, status, index),
       "Task moved successfully.",
     );
+    setOptimisticMove(null);
+    if (!success) await loadTasks().catch(console.error);
   }
 
   // =========================================
@@ -370,7 +380,7 @@ function TasksSection({ projectId, members = [] }) {
       ) : view === "board" ? (
         // KANBAN BOARD
         <KanbanBoard
-          tasks={tasks}
+          tasks={visibleTasks}
           members={members}
           onMove={handleTaskMove}
           disabled={busy}

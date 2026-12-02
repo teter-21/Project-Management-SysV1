@@ -1,0 +1,175 @@
+/* Account profile settings and team directory — scoped additions */
+.settings-card {
+  max-width: 100%;
+  border: 1px solid #334155;
+}
+.settings-form {
+  display: grid;
+  gap: 26px;
+}
+.settings-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #334155;
+}
+.settings-avatar-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+.settings-avatar-controls strong {
+  font-size: 15px;
+}
+.settings-avatar-controls span,
+.settings-form small {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.settings-avatar-controls input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.settings-avatar-controls:focus-within .settings-upload-label {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+.settings-upload-label {
+  display: inline-flex;
+  cursor: pointer;
+}
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+.settings-form .form-field {
+  min-width: 0;
+}
+.settings-form .form-field small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.settings-form textarea {
+  min-height: 105px;
+}
+.settings-success {
+  padding: 12px 14px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid #065f46;
+  border-radius: 9px;
+}
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #334155;
+  padding-top: 22px;
+}
+.team-directory-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+.team-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 292px;
+  min-width: 0;
+  padding: 26px 18px 18px;
+  text-align: center;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.1);
+}
+.team-profile-card h2 {
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.team-profile-card .profile-avatar {
+  margin-bottom: 2px;
+}
+.team-role-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: #c7d2fe;
+  background: #312e81;
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.team-profile-card .team-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  max-width: 100%;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.team-profile-card .team-email svg {
+  flex-shrink: 0;
+}
+.team-quote {
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.65;
+  font-style: italic;
+  margin: 0;
+  padding: 0 4px;
+  flex: 1;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.team-shared-count {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #334155;
+  width: 100%;
+}
+.team-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #94a3b8;
+}
+@media (max-width: 1320px) {
+  .team-directory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .team-directory-grid,
+  .settings-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .team-directory-grid,
+  .settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .settings-avatar-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .settings-actions .btn-primary {
+    width: 100%;
+  }
+  .team-profile-card {
+    min-height: 270px;
+  }
+}
