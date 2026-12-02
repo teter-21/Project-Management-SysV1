@@ -1,0 +1,18 @@
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.app h1 {
+  font-size: 3rem;
+}
+
+.app p {
+  font-size: 1rem;
+}
