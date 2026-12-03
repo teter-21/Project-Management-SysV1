@@ -107,7 +107,6 @@ function Projects() {
 
                 <Link to={`/projects/${project.id}`} className="project-link">
                   View Details
-                  <ArrowRight size={16} />
                 </Link>
               </div>
             </article>

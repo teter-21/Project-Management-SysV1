@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import {
   LayoutDashboard,
   FolderKanban,
@@ -26,6 +26,7 @@ const links = [
 function Header() {
   const { user, profile, signOut } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -33,28 +34,38 @@ function Header() {
   const headerRef = useRef(null);
   const profileRef = useRef(null);
   const mobileButtonRef = useRef(null);
+  const drawerRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const openedAtPathRef = useRef(location.pathname);
 
   const name =
     profile?.full_name || user?.user_metadata?.full_name || "TaskFlow User";
   const avatar = profile?.avatar_url || user?.user_metadata?.avatar_url;
+
+  const drawerOpen = mobileOpen && openedAtPathRef.current === location.pathname;
+
+  function toggleMobile() {
+    openedAtPathRef.current = location.pathname;
+    setMobileOpen(!drawerOpen);
+    setProfileOpen(false);
+  }
+
+  function closeMobile({ restoreFocus = false } = {}) {
+    setMobileOpen(false);
+    if (restoreFocus) mobileButtonRef.current?.focus();
+  }
 
   useEffect(() => {
     function onPointerDown(event) {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setProfileOpen(false);
       }
-      if (
-        mobileOpen &&
-        headerRef.current &&
-        !headerRef.current.contains(event.target)
-      ) {
-        setMobileOpen(false);
-      }
     }
     function onKeyDown(event) {
       if (event.key === "Escape") {
         setProfileOpen(false);
         setMobileOpen(false);
+        if (drawerOpen) mobileButtonRef.current?.focus();
       }
     }
     document.addEventListener("pointerdown", onPointerDown);
@@ -63,7 +74,47 @@ function Header() {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobileOpen]);
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1041px)");
+    function onBreakpointChange(event) {
+      if (event.matches) setMobileOpen(false);
+    }
+    desktop.addEventListener("change", onBreakpointChange);
+    return () => desktop.removeEventListener("change", onBreakpointChange);
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    function trapFocus(event) {
+      if (event.key !== "Tab") return;
+      const candidates = drawerRef.current?.querySelectorAll(
+        'button:not([disabled]), a[href]:not([tabindex="-1"])'
+      );
+      if (!candidates?.length) return;
+      const first = candidates[0];
+      const last = candidates[candidates.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", trapFocus);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", trapFocus);
+    };
+  }, [drawerOpen]);
 
   async function handleSignOut() {
     if (loggingOut) return;
@@ -87,7 +138,7 @@ function Header() {
           to="/dashboard"
           className="top-brand"
           aria-label="TaskFlow home"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => closeMobile()}
         >
           <span>Tasktervity.</span>
         </NavLink>
@@ -171,41 +222,61 @@ function Header() {
             ref={mobileButtonRef}
             type="button"
             className="top-menu-toggle"
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-label={drawerOpen ? "Close navigation" : "Open navigation"}
             aria-controls="mobile-navigation"
-            aria-expanded={mobileOpen}
-            onClick={() => {
-              setMobileOpen((prev) => !prev);
-              setProfileOpen(false);
-            }}
+            aria-expanded={drawerOpen}
+            onClick={toggleMobile}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {drawerOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
-      {mobileOpen && (
-        <nav
+      <div className={`mobile-drawer-layer ${drawerOpen ? "is-open" : ""}`} aria-hidden={!drawerOpen}>
+        <button
+          type="button"
+          className="mobile-drawer-backdrop"
+          aria-label="Close navigation backdrop"
+          tabIndex={drawerOpen ? 0 : -1}
+          onClick={() => closeMobile({ restoreFocus: true })}
+        />
+        <aside
           id="mobile-navigation"
-          className="mobile-nav"
+          ref={drawerRef}
+          className="mobile-nav-drawer"
+          role="dialog"
+          aria-modal={drawerOpen ? "true" : undefined}
           aria-label="Mobile navigation"
+          inert={!drawerOpen}
         >
-          {links.map(({ name: label, path, icon: Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
-              className={({ isActive }) =>
-                `mobile-nav-link ${isActive ? "top-nav-active" : ""}`
-              }
-              onClick={() => {
-                setMobileOpen(false);
-                mobileButtonRef.current?.focus();
-              }}
+          <div className="mobile-drawer-heading">
+            <strong>Tasktervity.</strong>
+            <button
+              type="button"
+              ref={closeButtonRef}
+              className="mobile-drawer-close"
+              aria-label="Close navigation"
+              onClick={() => closeMobile({ restoreFocus: true })}
             >
-              <Icon size={19} aria-hidden="true" /> {label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
+              <X size={22} aria-hidden="true" />
+            </button>
+          </div>
+          <nav className="mobile-nav" aria-label="Mobile navigation links">
+            {links.map(({ name: label, path, icon: Icon }) => (
+              <NavLink
+                key={path}
+                to={path}
+                end={path !== "/projects"}
+                className={({ isActive }) =>
+                  `mobile-nav-link ${isActive ? "top-nav-active" : ""}`
+                }
+                onClick={() => closeMobile()}
+              >
+                <Icon size={19} aria-hidden="true" /> {label}
+              </NavLink>
+            ))}
+          </nav>
+        </aside>
+      </div>
     </header>
   );
 }

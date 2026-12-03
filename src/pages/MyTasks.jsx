@@ -52,7 +52,12 @@ function MyTasks() {
                   {" · "}
                   Due: {task.due_date || "No deadline"}
                 </p>
-                <Link to={`/projects/${task.project_id}`}>View Project</Link>
+                <Link
+                  className="view-proj-btn"
+                  to={`/projects/${task.project_id}`}
+                >
+                  View Project
+                </Link>
               </div>
 
               <span className="status-badge">
