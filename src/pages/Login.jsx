@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { LogIn } from "lucide-react";
+import { LogIn, Home } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
 
@@ -49,6 +49,9 @@ function Login() {
 
   return (
     <main className="auth-page">
+      <Link to="/" className="auth-back-home">
+        <Home size={18} />
+      </Link>
       <div className="auth-card">
         <div className="auth-heading">
           <h2>Welcome back</h2>

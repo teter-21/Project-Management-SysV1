@@ -15,6 +15,7 @@ import MyTasks from "./pages/MyTasks";
 import TeamMembers from "./pages/TeamMembers";
 import Settings from "./pages/Settings";
 import Snake from "./pages/Snake";
+import Home from "./pages/Home";
 
 // Styles
 import "./styles/layout.css";
@@ -25,10 +26,12 @@ import "./styles/kanban.css";
 import "./styles/collaboration.css";
 import "./styles/profile.css";
 import "./styles/snake.css";
+import "./styles/marketing.css";
 
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<Home />} />
       <Route element={<PublicRoute />}>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -36,7 +39,6 @@ function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:projectId" element={<ProjectDetails />} />

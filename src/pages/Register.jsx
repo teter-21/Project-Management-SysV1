@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { UserPlus } from "lucide-react";
+import { UserPlus, Home } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
 
@@ -90,15 +90,13 @@ function Register() {
 
   return (
     <main className="auth-page">
+      <Link to="/" className="auth-back-home">
+        <Home size={18} />
+      </Link>
       <div className="auth-card">
-        <div className="auth-brand">
-          <div className="brand-logo">T</div>
-          <h1>TaskFlow</h1>
-        </div>
-
         <div className="auth-heading">
           <h2>Create your account</h2>
-          <p>Start managing your projects with TaskFlow.</p>
+          <p>Start managing your projects with Tasktervity.</p>
         </div>
 
         {message ? (

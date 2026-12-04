@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Gamepad2, Pause, Play, RotateCcw, Sparkles, Zap } from "lucide-react";
+import { Gamepad2, Pause, Play, RotateCcw, Zap } from "lucide-react";
 import SnakeBoard from "../components/snake/SnakeBoard";
 import SnakeControls from "../components/snake/SnakeControls";
 import SnakeLeaderboard from "../components/snake/SnakeLeaderboard";

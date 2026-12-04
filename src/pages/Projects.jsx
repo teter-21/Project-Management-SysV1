@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { Plus, FolderKanban, ArrowRight } from "lucide-react";
+import { Plus, FolderKanban } from "lucide-react";
 
 import {
   getProjects,
