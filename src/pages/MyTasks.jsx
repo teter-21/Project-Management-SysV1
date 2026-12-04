@@ -53,7 +53,7 @@ function MyTasks() {
                   Due: {task.due_date || "No deadline"}
                 </p>
                 <Link
-                  className="view-proj-btn"
+                  className="view-project-link"
                   to={`/projects/${task.project_id}`}
                 >
                   View Project

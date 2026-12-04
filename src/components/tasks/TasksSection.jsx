@@ -29,9 +29,18 @@ function TasksSection({ projectId, members = [] }) {
 
   const [view, setView] = useState("board");
   const [optimisticMove, setOptimisticMove] = useState(null);
-  const visibleTasks = useMemo(() => optimisticMove
-    ? applyOptimisticMove(tasks, optimisticMove.taskId, optimisticMove.status, optimisticMove.index)
-    : tasks, [tasks, optimisticMove]);
+  const visibleTasks = useMemo(
+    () =>
+      optimisticMove
+        ? applyOptimisticMove(
+            tasks,
+            optimisticMove.taskId,
+            optimisticMove.status,
+            optimisticMove.index,
+          )
+        : tasks,
+    [tasks, optimisticMove],
+  );
 
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -437,9 +446,9 @@ function TasksSection({ projectId, members = [] }) {
                     setShowCreate(false);
                     setEditingTask(task);
                   }}
+                  title={`Edit task "${task.title}"`}
                 >
                   <Pencil size={16} />
-                  Edit
                 </button>
 
                 {/* DELETE */}
@@ -448,9 +457,9 @@ function TasksSection({ projectId, members = [] }) {
                   className="btn-danger"
                   disabled={busy}
                   onClick={() => handleDelete(task)}
+                  title={`Delete task "${task.title}"`}
                 >
                   <Trash2 size={16} />
-                  Delete
                 </button>
 
                 {/* COMMENTS */}
@@ -462,9 +471,9 @@ function TasksSection({ projectId, members = [] }) {
                       commentsTaskId === task.id ? null : task.id,
                     );
                   }}
+                  title={`View comments for "${task.title}"`}
                 >
                   <MessageCircle size={16} />
-                  Comments
                 </button>
               </div>
             </article>

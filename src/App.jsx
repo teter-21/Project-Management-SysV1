@@ -14,6 +14,7 @@ import ProjectDetails from "./pages/ProjectDetails";
 import MyTasks from "./pages/MyTasks";
 import TeamMembers from "./pages/TeamMembers";
 import Settings from "./pages/Settings";
+import Snake from "./pages/Snake";
 
 // Styles
 import "./styles/layout.css";
@@ -23,6 +24,7 @@ import "./styles/tasks.css";
 import "./styles/kanban.css";
 import "./styles/collaboration.css";
 import "./styles/profile.css";
+import "./styles/snake.css";
 
 function App() {
   return (
@@ -39,6 +41,7 @@ function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:projectId" element={<ProjectDetails />} />
           <Route path="/my-tasks" element={<MyTasks />} />
+          <Route path="/snake" element={<Snake />} />
           <Route path="/team" element={<TeamMembers />} />
           <Route path="/settings" element={<Settings />} />
         </Route>

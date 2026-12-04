@@ -200,32 +200,35 @@ function ProjectDetails() {
               className="btn-secondary"
               onClick={() => setEditing(true)}
               disabled={saving}
+              title="Edit project details"
             >
               <Pencil size={16} />
-              Edit
             </button>
 
             <button
               className="btn-secondary"
               onClick={handleArchive}
               disabled={saving}
+              title={
+                project.status === "active"
+                  ? "Archive this project"
+                  : "Restore this project"
+              }
             >
               {project.status === "active" ? (
                 <Archive size={16} />
               ) : (
                 <ArchiveRestore size={16} />
               )}
-
-              {project.status === "active" ? "Archive" : "Restore"}
             </button>
 
             <button
               className="btn-danger"
               onClick={handleDelete}
               disabled={saving}
+              title="Permanently delete this project"
             >
               <Trash2 size={16} />
-              Delete
             </button>
           </div>
         )}

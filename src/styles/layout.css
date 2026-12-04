@@ -472,15 +472,15 @@
   margin: 0;
 }
 
-.task-item .view-proj-btn {
-  display: inline-block;
+.task-item .view-project-link {
   color: #a5b4fc;
   font-size: 13px;
   font-weight: 600;
-  margin-top: 12px;
+  display: inline-block;
+  margin-top: 8px;
 }
 
-.task-item .view-proj-btn:hover {
+.task-item .view-project-link:hover {
   color: #c7d2fe;
 }
 

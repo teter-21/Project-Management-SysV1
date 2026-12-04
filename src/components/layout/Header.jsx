@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   FolderKanban,
   ListTodo,
+  Gamepad2,
   Users,
   Settings,
   Menu,
@@ -19,6 +20,7 @@ const links = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "Projects", path: "/projects", icon: FolderKanban },
   { name: "My Tasks", path: "/my-tasks", icon: ListTodo },
+  { name: "Break Room", path: "/snake", icon: Gamepad2 },
   { name: "Team Members", path: "/team", icon: Users },
   { name: "Settings", path: "/settings", icon: Settings },
 ];
@@ -36,20 +38,19 @@ function Header() {
   const mobileButtonRef = useRef(null);
   const drawerRef = useRef(null);
   const closeButtonRef = useRef(null);
-  const openedAtPathRef = useRef(location.pathname);
+  const [openedAtPath, setOpenedAtPath] = useState(location.pathname);
 
   const name =
     profile?.full_name || user?.user_metadata?.full_name || "TaskFlow User";
   const avatar = profile?.avatar_url || user?.user_metadata?.avatar_url;
 
-  const drawerOpen = mobileOpen && openedAtPathRef.current === location.pathname;
+  const drawerOpen = mobileOpen && openedAtPath === location.pathname;
 
   function toggleMobile() {
-    openedAtPathRef.current = location.pathname;
+    setOpenedAtPath(location.pathname);
     setMobileOpen(!drawerOpen);
     setProfileOpen(false);
   }
-
   function closeMobile({ restoreFocus = false } = {}) {
     setMobileOpen(false);
     if (restoreFocus) mobileButtonRef.current?.focus();
@@ -95,7 +96,7 @@ function Header() {
     function trapFocus(event) {
       if (event.key !== "Tab") return;
       const candidates = drawerRef.current?.querySelectorAll(
-        'button:not([disabled]), a[href]:not([tabindex="-1"])'
+        'button:not([disabled]), a[href]:not([tabindex="-1"])',
       );
       if (!candidates?.length) return;
       const first = candidates[0];
@@ -150,6 +151,7 @@ function Header() {
               to={path}
               end={path !== "/projects" ? true : false}
               title={label}
+              aria-label={label}
               className={({ isActive }) =>
                 `top-nav-link ${isActive ? "top-nav-active" : ""}`
               }
@@ -231,7 +233,10 @@ function Header() {
           </button>
         </div>
       </div>
-      <div className={`mobile-drawer-layer ${drawerOpen ? "is-open" : ""}`} aria-hidden={!drawerOpen}>
+      <div
+        className={`mobile-drawer-layer ${drawerOpen ? "is-open" : ""}`}
+        aria-hidden={!drawerOpen}
+      >
         <button
           type="button"
           className="mobile-drawer-backdrop"
