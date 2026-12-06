@@ -77,7 +77,7 @@ function Register() {
         });
       }
     } catch (err) {
-      console.error("Registration failed:", err.message);
+      if (import.meta.env.DEV) console.error("Registration failed:", err.message);
 
       setError(
         "Registration could not be completed. " +

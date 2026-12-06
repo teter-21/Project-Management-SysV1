@@ -36,7 +36,7 @@ function Login() {
 
       navigate(target, { replace: true });
     } catch (err) {
-      console.error("Sign-in failed:", err.message);
+      if (import.meta.env.DEV) console.error("Sign-in failed:", err.message);
 
       setError(
         "Unable to sign in. Check your credentials, " +
